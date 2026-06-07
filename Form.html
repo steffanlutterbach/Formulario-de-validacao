@@ -395,7 +395,7 @@
             return true;
         }
 
-        form.addEventListener("submit", function (event) {
+        form.addEventListener("submit", async function (event) {
             event.preventDefault();
 
             let formularioValido = true;
@@ -478,8 +478,6 @@
             }
 
             if (formularioValido) {
-                mensagemSucesso.style.display = "block";
-
                 const usuario = {
                     nome: nome.value,
                     sobrenome: sobrenome.value,
@@ -489,16 +487,37 @@
                     email: email.value,
                     telefone: telefone.value,
                     cep: cep.value,
-                    genero: genero.value
+                    genero: genero.value,
+                    senha: senha.value
                 };
 
-                console.log("Dados cadastrados:", usuario);
+                try {
+                    const resposta = await fetch("http://localhost:8080/cadastros", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(usuario)
+                    });
 
-                form.reset();
+                    if (!resposta.ok) {
+                        throw new Error("Erro ao salvar cadastro");
+                    }
 
-                setTimeout(() => {
+                    const cadastroSalvo = await resposta.json();
+                    console.log("Cadastro salvo:", cadastroSalvo);
+
+                    mensagemSucesso.style.display = "block";
+                    form.reset();
+
+                    setTimeout(() => {
+                        mensagemSucesso.style.display = "none";
+                    }, 4000);
+                } catch (erro) {
+                    console.error("Erro:", erro);
                     mensagemSucesso.style.display = "none";
-                }, 4000);
+                    alert("Nao foi possivel salvar o cadastro no banco.");
+                }
             } else {
                 mensagemSucesso.style.display = "none";
             }
