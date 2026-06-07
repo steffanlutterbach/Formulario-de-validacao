@@ -112,27 +112,27 @@ SELECT * `application.properties`
 - Limpe o cache do navegador (Ctrl+Shift+Delete)
 - Recarregue a página (Ctrl+R ou F5)
 - Verifique o console do navegador (F12) para erros JavaScript
-
-## Estrutura do projeto
-
 ```
+## Estrutura do Projeto
+
+```text
 Formulario-de-validacao/
-├── Form.html                          # Formulário frontend
-├── pom.xml                            # Dependências Maven
-├── README.md                          # Este arquivo
-├── dados/                             # Dados (criado automaticamente)
+├── Form.html
+├── pom.xml
+├── README.md
+├── dados/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/formulario/validacao/
-│   │   │   ├── Cadastro.java          # Entidade do banco
-│   │   │   ├── CadastroController.java # Controller REST
-│   │   │   ├── CadastroRepository.java # Repository JPA
-│   │   │   ├── CadastroRequest.java   # DTO de requisição
-│   │   │   └── FormularioValidacaoApplication.java # Main
+│   │   │   ├── Cadastro.java
+│   │   │   ├── CadastroController.java
+│   │   │   ├── CadastroRepository.java
+│   │   │   ├── CadastroRequest.java
+│   │   │   └── FormularioValidacaoApplication.java
 │   │   └── resources/
-│   │       └── application.properties # Configurações
+│   │       └── application.properties
 │   └── test/
-└── target/                            # Build (gerado automaticamente)
+└── target/
 ```
 
 ## Exemplo de dados válidos para testar
